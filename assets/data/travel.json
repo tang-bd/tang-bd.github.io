@@ -52,7 +52,7 @@
     "country": "USA",
     "lat": 37.8708393,
     "lng": -122.272863,
-    "date": "2026.3 & 2025.9",
+    "date": "2026",
     "note": ""
   },
   {
@@ -292,7 +292,7 @@
     "country": "USA",
     "lat": 40.7127281,
     "lng": -74.0060152,
-    "date": "2024 & 2016.7",
+    "date": "2024",
     "note": ""
   },
   {
@@ -901,6 +901,46 @@
     "lat": 39.5641443,
     "lng": 113.1819748,
     "date": "2026.4",
+    "note": ""
+  },
+  {
+    "city": "Lake Tahoe",
+    "country": "USA",
+    "lat": 39.0885405,
+    "lng": -120.0503528,
+    "date": "2026.9",
+    "note": ""
+  },
+  {
+    "city": "Truckee",
+    "country": "USA",
+    "lat": 39.3279454,
+    "lng": -120.1835765,
+    "date": "2026.9",
+    "note": ""
+  },
+  {
+    "city": "Oakland",
+    "country": "USA",
+    "lat": 37.8044557,
+    "lng": -122.271356,
+    "date": "2026.9",
+    "note": ""
+  },
+  {
+    "city": "Emeryville",
+    "country": "USA",
+    "lat": 37.8314089,
+    "lng": -122.2865266,
+    "date": "2026.9",
+    "note": ""
+  },
+  {
+    "city": "Fujisawa",
+    "country": "Japan",
+    "lat": 35.3371805,
+    "lng": 139.4871854,
+    "date": "2026.8",
     "note": ""
   }
 ]
