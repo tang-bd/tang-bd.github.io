@@ -942,5 +942,69 @@
     "lng": 139.4871854,
     "date": "2026.8",
     "note": ""
+  },
+  {
+    "city": "Las Vegas",
+    "country": "USA",
+    "lat": 36.1674263,
+    "lng": -115.1484131,
+    "date": "2026.11",
+    "note": ""
+  },
+  {
+    "city": "Death Valley",
+    "country": "USA",
+    "lat": 36.4228722,
+    "lng": -116.913718,
+    "date": "2026.11",
+    "note": ""
+  },
+  {
+    "city": "Walker Lake",
+    "country": "USA",
+    "lat": 38.6482536,
+    "lng": -118.755139,
+    "date": "2026.11",
+    "note": ""
+  },
+  {
+    "city": "Alameda",
+    "country": "USA",
+    "lat": 37.7652076,
+    "lng": -122.241635,
+    "date": "2026.11",
+    "note": ""
+  },
+  {
+    "city": "Half Moon Bay",
+    "country": "USA",
+    "lat": 37.4635519,
+    "lng": -122.428586,
+    "date": "2026.11",
+    "note": ""
+  },
+  {
+    "city": "Kings Canyon National Park",
+    "country": "USA",
+    "lat": 36.9152785,
+    "lng": -118.6076559,
+    "date": "2026.11",
+    "note": ""
+  },
+  {
+    "city": "Tehachapi",
+    "country": "USA",
+    "lat": 35.1321878,
+    "lng": -118.4489739,
+    "date": "2026.11",
+    "note": ""
+  },
+  {
+    "city": "Fresno",
+    "country": "USA",
+    "lat": 36.7394421,
+    "lng": -119.78483,
+    "date": "2026.11",
+    "note": ""
   }
 ]
