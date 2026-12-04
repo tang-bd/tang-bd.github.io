@@ -31,6 +31,50 @@ function highlightMe(text, me) {
   return safe.replace(new RegExp(`(${meEsc}\\*?)`, 'g'), '<span class="me">$1</span>');
 }
 
+/* Long author lists (big-team papers) are condensed to
+ * "first 3, …, me, …, last 2" plus a count.  Where the card is not
+ * itself a link, the count becomes a toggle that reveals everyone. */
+const AUTHOR_LIMIT = 12;
+
+function renderAuthors(authors, me, expandable) {
+  const list = String(authors).split(/\s*,\s*/).filter(Boolean);
+  if (list.length <= AUTHOR_LIMIT) {
+    return `<p class="t-authors">${highlightMe(authors, me)}</p>`;
+  }
+
+  const n = list.length;
+  const keep = new Set([0, 1, 2, n - 2, n - 1]);
+  const mine = list.findIndex(a => a.replace(/\*$/, '') === me);
+  if (mine >= 0) keep.add(mine);
+
+  const short = [];
+  let prev = -1;
+  [...keep].sort((a, b) => a - b).forEach(i => {
+    if (i - prev > 1) short.push('…');
+    short.push(list[i]);
+    prev = i;
+  });
+
+  const shortHtml = highlightMe(short.join(', '), me);
+  if (!expandable) {
+    return `<p class="t-authors">${shortHtml} <span class="t-count">· ${n} authors</span></p>`;
+  }
+  return `<p class="t-authors">` +
+    `<span class="t-authors-short">${shortHtml}</span>` +
+    `<span class="t-authors-full" hidden>${highlightMe(list.join(', '), me)}</span> ` +
+    `<button type="button" class="t-count t-more" aria-expanded="false" ` +
+    `data-more="all ${n} authors" data-less="show less">all ${n} authors</button></p>`;
+}
+
+function toggleAuthors(btn) {
+  const p = btn.closest('.t-authors');
+  const open = btn.getAttribute('aria-expanded') !== 'true';
+  $('.t-authors-short', p).hidden = open;
+  $('.t-authors-full', p).hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+  btn.textContent = btn.dataset[open ? 'less' : 'more'];
+}
+
 const isExternal = href => /^https?:/.test(href) && !href.includes(location.host);
 const externalAttrs = href => (isExternal(href) ? ' target="_blank" rel="noopener"' : '');
 
@@ -79,9 +123,7 @@ function renderTimelineItem(item, me) {
     : ' style="cursor: default;"';
   const idAttr = item.id ? ` id="${escapeHtml(item.id)}"` : '';
 
-  const authors = item.authors
-    ? `<p class="t-authors">${highlightMe(item.authors, me)}</p>`
-    : '';
+  const authors = item.authors ? renderAuthors(item.authors, me, tag !== 'a') : '';
   const body = item.body ? `<p class="t-body">${inlineMd(item.body)}</p>` : '';
   const tags = item.tags && item.tags.length
     ? `<div class="t-tags">${item.tags.map(t =>
@@ -153,6 +195,11 @@ async function boot() {
     const fn = renderers[name];
     if (fn) el.innerHTML = fn(content);
     else console.warn(`Unknown section: ${name}`);
+  });
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.t-more');
+    if (btn) toggleAuthors(btn);
   });
 }
 

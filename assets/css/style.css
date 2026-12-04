@@ -292,6 +292,17 @@ header.site {
   line-height: 1.6;
 }
 .t-authors .me { color: var(--fg-strong); font-weight: 600; }
+.t-count { color: var(--fg-quiet); white-space: nowrap; }
+.t-more {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+.t-more:hover { color: var(--fg-strong); }
 
 .t-tags {
   display: flex;
